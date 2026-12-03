@@ -70,3 +70,9 @@ def test_add_event_updates_status(client):
     parcel = response.json()
     assert parcel["status"] == "out_for_delivery"
     assert parcel["events"][-1]["location"] == "Depot Utrecht"
+
+
+def test_search_parcels_by_recipient(client):
+    response = client.get("/api/parcels/search", params={"recipient": "Jansen"})
+    assert response.status_code == 200
+    assert [p["tracking_id"] for p in response.json()] == ["DF100000002NL"]
