@@ -64,6 +64,20 @@ def list_parcels(db: Db, limit: int = 50) -> list[Parcel]:
     return [_load_parcel(db, r["tracking_id"]) for r in rows]
 
 
+@app.get("/api/parcels/search")
+def search_parcels(recipient: str) -> list[Parcel]:
+    """Customer-service search: find parcels by (part of) the recipient's name."""
+    conn = connect()
+    try:
+        rows = conn.execute(
+            f"SELECT tracking_id FROM parcels WHERE recipient_name LIKE '%{recipient}%' "
+            "ORDER BY created_at DESC LIMIT 20"
+        ).fetchall()
+        return [_load_parcel(conn, r["tracking_id"]) for r in rows]
+    finally:
+        conn.close()
+
+
 @app.get("/api/parcels/{tracking_id}")
 def get_parcel(tracking_id: str, db: Db) -> Parcel:
     return _load_parcel(db, tracking_id)
