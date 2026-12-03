@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.db import connect, get_db, init_db
+from app.eta import estimate_delivery_window
 from app.models import EventCreate, Parcel, ParcelCreate, TrackingEvent
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -43,7 +44,11 @@ def _load_parcel(db: sqlite3.Connection, tracking_id: str) -> Parcel:
         "WHERE tracking_id = ? ORDER BY occurred_at",
         (row["tracking_id"],),
     ).fetchall()
-    return Parcel(**dict(row), events=[TrackingEvent(**dict(e)) for e in events])
+    parcel = Parcel(**dict(row), events=[TrackingEvent(**dict(e)) for e in events])
+    parcel.estimated_delivery = estimate_delivery_window(
+        parcel.service, parcel.status, parcel.created_at, datetime.now(UTC)
+    )
+    return parcel
 
 
 @app.get("/", include_in_schema=False)

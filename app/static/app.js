@@ -21,12 +21,22 @@ function showError(message) {
   result.hidden = true;
 }
 
+function formatWindow(window) {
+  if (!window) return "—";
+  const start = new Date(window.start);
+  const end = new Date(window.end);
+  const day = start.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+  const hhmm = { hour: "2-digit", minute: "2-digit" };
+  return `${day}, ${start.toLocaleTimeString("nl-NL", hhmm)}–${end.toLocaleTimeString("nl-NL", hhmm)}`;
+}
+
 function render(parcel) {
   errorEl.hidden = true;
   setText("result-title", parcel.tracking_id);
   setText("recipient", parcel.recipient_name);
   setText("destination", `${parcel.postcode} ${parcel.destination_city}`);
   setText("service", parcel.service);
+  setText("eta", formatWindow(parcel.estimated_delivery));
   const badge = document.getElementById("status");
   badge.textContent = STATUS_LABELS[parcel.status] ?? parcel.status;
   badge.dataset.status = parcel.status;

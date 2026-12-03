@@ -34,6 +34,11 @@ class EventCreate(BaseModel):
     description: str = Field(min_length=1, max_length=200)
 
 
+class DeliveryWindow(BaseModel):
+    start: datetime
+    end: datetime
+
+
 class Parcel(BaseModel):
     tracking_id: str
     recipient_name: str
@@ -44,3 +49,4 @@ class Parcel(BaseModel):
     status: ParcelStatus
     created_at: datetime
     events: list[TrackingEvent] = []
+    estimated_delivery: DeliveryWindow | None = None
