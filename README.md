@@ -10,8 +10,8 @@ web UI) used to demonstrate the full **agentic software development lifecycle on
 | --- | --- | --- |
 | **Plan** | Well-written issues with acceptance criteria become the prompt | [Issues](../../issues), [`ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE) |
 | **Delegate** | Assign issues to **Copilot cloud agent** → draft PRs in the background | [`copilot-setup-steps.yml`](.github/workflows/copilot-setup-steps.yml) |
-| **Build** | **Agent mode** in VS Code, **Copilot CLI** in the terminal, the **GitHub Copilot app**, MCP tools | [`.vscode/mcp.json`](.vscode/mcp.json) |
-| **Steer** | Repo-wide & path-specific instructions, `AGENTS.md`, a custom agent, a prompt file, a skill | [`.github/`](.github) |
+| **Build** | **Agent mode** in VS Code, **Copilot CLI** in the terminal, the **GitHub Copilot app**, MCP tools | [`.mcp.json`](.mcp.json) |
+| **Steer** | Repo-wide & path-specific instructions, `AGENTS.md`, a custom agent, agent skills | [`.github/`](.github) |
 | **Review** | **Copilot code review** + human review on every PR | [PR template](.github/pull_request_template.md) |
 | **Secure** | **CodeQL + Copilot Autofix**, secret scanning & push protection, Dependabot, dependency review | [`SECURITY.md`](SECURITY.md) |
 | **Govern** | Rulesets on `main`: PRs required, CI + code scanning must pass | Settings → Rules |
@@ -24,10 +24,10 @@ web UI) used to demonstrate the full **agentic software development lifecycle on
 | [`.github/instructions/*.instructions.md`](.github/instructions) | Path-specific rules (`applyTo`) for API code, tests and the web UI |
 | [`AGENTS.md`](AGENTS.md) | Portable instructions for any coding agent |
 | [`.github/agents/security-reviewer.agent.md`](.github/agents/security-reviewer.agent.md) | Custom agent: security-focused reviewer with scoped tools |
-| [`.github/prompts/new-endpoint.prompt.md`](.github/prompts/new-endpoint.prompt.md) | Reusable prompt: scaffold an endpoint + tests |
-| [`.github/skills/release-notes/`](.github/skills/release-notes) | Agent skill: drafts release notes from merged PRs via a script |
+| [`.github/skills/new-endpoint/`](.github/skills/new-endpoint) | Agent skill: scaffold an endpoint with models, route and tests |
+| [`.github/skills/release-notes/`](.github/skills/release-notes) | Agent skill: drafts release notes from merged PRs via a bundled script |
 | [`.github/workflows/copilot-setup-steps.yml`](.github/workflows/copilot-setup-steps.yml) | Pre-installs dependencies for Copilot cloud agent |
-| [`.vscode/mcp.json`](.vscode/mcp.json) | MCP servers: GitHub (remote) and Playwright (browser testing) |
+| [`.mcp.json`](.mcp.json) | MCP servers (portable `mcpServers` format): GitHub (remote) and Playwright (browser testing) |
 
 ## Run it locally
 
