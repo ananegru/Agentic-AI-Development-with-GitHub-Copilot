@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a new capability for ParcelPilot
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user story
+      description: Who needs this and why?
+      placeholder: As a parcel recipient, I want ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Clear, testable criteria. Good criteria make great prompts for Copilot cloud agent.
+      placeholder: |
+        - [ ] ...
+        - [ ] Tests cover ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Technical notes
+      description: Files, constraints or hints for whoever (human or agent) picks this up.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParcelPilot · DutchFreight</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>📦 ParcelPilot</h1>
+    <p class="tagline">Track your DutchFreight parcel</p>
+  </header>
+
+  <main>
+    <form id="track-form" aria-label="Track a parcel">
+      <label for="tracking-id">Tracking ID</label>
+      <div class="row">
+        <input id="tracking-id" name="tracking-id" placeholder="DF100000002NL" autocomplete="off" required>
+        <button type="submit">Track</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" hidden aria-live="polite">
+      <h2 id="result-title"></h2>
+      <dl class="summary">
+        <dt>Recipient</dt><dd id="recipient"></dd>
+        <dt>Destination</dt><dd id="destination"></dd>
+        <dt>Service</dt><dd id="service"></dd>
+        <dt>Status</dt><dd><span id="status" class="badge"></span></dd>
+      </dl>
+      <h3>Timeline</h3>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section>
+      <h2>Recent parcels</h2>
+      <ul id="recent" class="recent"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
